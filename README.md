@@ -45,7 +45,7 @@ bash environment.sh
 * **checkpoint_step_50000.pth** under ```checkpoint``` folder
 * **base.pth** under ```AudioEnhancing/configs``` folder
 * **[LanguageBind/Video-LLaVA-7B](https://huggingface.co/LanguageBind/Video-LLaVA-7B/tree/main)** under ```VideoCaption``` folder
-3. prepare **REPLICATE_API_TOKEN** in ```llama.py```
+3. Download a local instruction-tuned LLM checkpoint for narration fusion (for example, `Qwen/Qwen2.5-7B-Instruct`) and ensure it is available locally or via Hugging Face cache.
 
 4. Prepare demo data (We provide four demo video [here](https://huggingface.co/Daria8976/MMAD_pretrained_model/tree/main/demo_video)):
 * put **demo.mp4** under ```Example/Video```
@@ -55,6 +55,12 @@ bash environment.sh
 
 ```bash
 python infer.py
+```
+
+If you want to specify a different local narration model explicitly:
+
+```bash
+python llama.py --model-name-or-path /path/to/local/chat-model
 ```
 
 ## 🚀 Main Results

@@ -28,7 +28,6 @@ def execute_steps():
         print("Running python visioncaption.py...")
         execute_command("python visioncaption.py")
 
-    execute_command("pip install transformers==4.28.1")
     execute_command("python AudioEnhancing/audiocaption.py")
 
     while not check_file_has_content(vision_prompt_path):
